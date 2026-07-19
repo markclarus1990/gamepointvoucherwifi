@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>GamePoint Internet Café</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+radial-gradient(circle at top,#6d28d9 0%,transparent 35%),
+radial-gradient(circle at bottom,#ec4899 0%,transparent 35%),
+linear-gradient(135deg,#09090b,#18181b,#111827);
+}
+
+.card{
+width:420px;
+max-width:92%;
+background:#17171d;
+border-radius:20px;
+padding:40px;
+border:1px solid #2d2d3d;
+box-shadow:
+0 0 25px rgba(236,72,153,.15),
+0 0 50px rgba(109,40,217,.15);
+}
+
+.logo{
+text-align:center;
+font-size:42px;
+font-weight:bold;
+color:#fff;
+letter-spacing:2px;
+margin-bottom:6px;
+}
+
+.logo span{
+color:#ff2ea6;
+}
+
+.subtitle{
+text-align:center;
+color:#aaa;
+margin-bottom:30px;
+}
+
+label{
+display:block;
+color:#ddd;
+margin-bottom:10px;
+font-size:14px;
+}
+
+input[type=text]{
+width:100%;
+height:58px;
+padding:0 18px;
+font-size:22px;
+background:#252533;
+border:2px solid #35354a;
+border-radius:12px;
+color:#fff;
+outline:none;
+letter-spacing:2px;
+}
+
+input[type=text]:focus{
+border-color:#ff2ea6;
+box-shadow:0 0 15px rgba(255,46,166,.35);
+}
+
+input[type=submit]{
+width:100%;
+height:56px;
+margin-top:24px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+color:#fff;
+background:linear-gradient(90deg,#ff2ea6,#9333ea);
+}
+
+input[type=submit]:hover{
+opacity:.95;
+}
+
+.error{
+margin-top:18px;
+padding:12px;
+background:#3b1d1d;
+border:1px solid #a94442;
+border-radius:10px;
+color:#ffb4b4;
+font-size:14px;
+text-align:center;
+}
+
+.footer{
+margin-top:25px;
+text-align:center;
+font-size:13px;
+color:#888;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div class="logo">
+GAME<span>POINT</span>
+</div>
+
+<div class="subtitle">
+Internet Café Voucher Login
+</div>
+
+<form method="post" action="$PORTAL_ACTION$">
+
+<label>Voucher Code</label>
+
+<!-- Included both auth_user and auth_pass as empty hidden inputs to satisfy portal constraints -->
+<input type="hidden" name="auth_user" value="">
+<input type="hidden" name="auth_pass" value="">
+
+<input
+type="text"
+name="auth_voucher"
+placeholder="Enter Voucher"
+autocomplete="off"
+autocorrect="off"
+autocapitalize="off"
+spellcheck="false"
+inputmode="text">
+
+<input type="hidden" name="redirurl" value="$PORTAL_REDIRURL$">
+<input type="hidden" name="zone" value="$PORTAL_ZONE$">
+
+<input
+type="submit"
+name="accept"
+value="Continue">
+
+</form>
+
+<div class="error">
+$PORTAL_MESSAGE$
+</div>
+
+<div class="footer">
+Powered by GamePoint Internet Café
+</div>
+
+</div>
+
+</body>
+</html>
