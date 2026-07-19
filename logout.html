@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Session Status - GamePoint</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:
+radial-gradient(circle at top,#6d28d9 0%,transparent 35%),
+radial-gradient(circle at bottom,#ec4899 0%,transparent 35%),
+linear-gradient(135deg,#09090b,#18181b,#111827);
+}
+
+.card{
+width:420px;
+max-width:92%;
+background:#17171d;
+border-radius:20px;
+padding:40px;
+border:1px solid #2d2d3d;
+box-shadow:
+0 0 25px rgba(236,72,153,.15),
+0 0 50px rgba(109,40,217,.15);
+text-align:center;
+}
+
+.status-badge{
+display:inline-flex;
+align-items:center;
+gap:6px;
+background:rgba(34,197,94,.1);
+border:1px solid rgba(34,197,94,.4);
+color:#4ade80;
+padding:6px 14px;
+border-radius:20px;
+font-size:13px;
+font-weight:bold;
+margin-bottom:20px;
+letter-spacing:1px;
+}
+
+.status-dot{
+width:8px;
+height:8px;
+background:#4ade80;
+border-radius:50%;
+box-shadow:0 0 8px #4ade80;
+}
+
+.title{
+font-size:26px;
+font-weight:bold;
+color:#fff;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#aaa;
+font-size:14px;
+margin-bottom:30px;
+line-height:1.5;
+}
+
+input[type=submit]{
+width:100%;
+height:56px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+color:#fff;
+background:linear-gradient(90deg,#ef4444,#b91c1c);
+transition:opacity 0.2s;
+}
+
+input[type=submit]:hover{
+opacity:.95;
+}
+
+.footer{
+margin-top:30px;
+font-size:13px;
+color:#888;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div class="status-badge">
+<span class="status-dot"></span>
+CONNECTED
+</div>
+
+<div class="title">Internet Active</div>
+
+<div class="subtitle">
+You are successfully logged in. Please keep this browser window open if you wish to log out later.
+</div>
+
+<!-- Required form configuration for active portal session termination -->
+<form method="post" action="$PORTAL_ACTION$">
+<input type="hidden" name="logout_id" value="$PORTAL_LOGOUT_ID$">
+<input type="submit" name="logout" value="DISCONNECT">
+</form>
+
+<div class="footer">
+Powered by GamePoint Internet Café
+</div>
+
+</div>
+
+</body>
+</html>
+
